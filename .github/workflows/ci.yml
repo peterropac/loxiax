@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # oldest supported JAX (pyproject: jax>=0.4.36)
+          - { python: "3.10", jax: "jax==0.4.36", x64: "1" }
+          - { python: "3.12", jax: "jax", x64: "1" }
+          - { python: "3.13", jax: "jax", x64: "1" }
+          # single precision, the GPU default
+          - { python: "3.13", jax: "jax", x64: "0" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[test]" ruff "${{ matrix.jax }}"
+      - run: ruff check .
+      - run: pytest -q
+        env:
+          LOXIAX_X64: ${{ matrix.x64 }}

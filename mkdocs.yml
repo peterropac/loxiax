@@ -1,0 +1,23 @@
+# API docs: pip install mkdocs-material "mkdocstrings[python]" && mkdocs serve
+site_name: loxiax
+repo_url: https://github.com/peterropac/loxiax
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Recipes: recipes.md
+  - Conventions: conventions.md
+  - References: references.md
+  - API:
+      - Objects: api/objects.md
+      - Solvers: api/solvers.md
+      - Functional core: api/core.md
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: numpy
+            show_source: false

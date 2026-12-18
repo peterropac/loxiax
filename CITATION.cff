@@ -1,0 +1,87 @@
+cff-version: 1.2.0
+message: >-
+  If you use loxiax in your work, please cite it as below, together with the papers of the
+  methods you used (see docs/references.md).
+type: software
+title: "loxiax: differentiable, GPU-accelerated polarised light propagation in JAX"
+abstract: >-
+  loxiax is a differentiable, GPU-accelerated JAX package for polarised light propagation
+  through anisotropic media such as liquid crystals: Jones calculus, the Berreman 4x4
+  method, a diffractive transfer-matrix method, vectorial beam propagation, ray tracing and
+  a polarised optical microscope model, with lengths in micrometres.
+authors:
+  - given-names: Peter
+    family-names: Ropač
+    affiliation: "Faculty of Mathematics and Physics, University of Ljubljana"
+    orcid: "https://orcid.org/0000-0001-5002-7939"
+version: 0.5.0
+date-released: "2026-12-18"
+license: LGPL-3.0-or-later
+repository-code: "https://github.com/peterropac/loxiax"
+keywords:
+  - optics
+  - polarisation
+  - Jones calculus
+  - Berreman method
+  - beam propagation method
+  - liquid crystals
+  - polarised optical microscopy
+  - JAX
+  - differentiable programming
+references:
+  - type: article
+    authors:
+      - given-names: Guilhem
+        family-names: Poy
+      - given-names: Slobodan
+        family-names: Žumer
+    title: "Ray-based optical visualisation of complex birefringent structures including energy transport"
+    journal: Soft Matter
+    volume: 15
+    start: 3659
+    end: 3670
+    year: 2019
+    doi: 10.1039/C8SM02448K
+  - type: article
+    authors:
+      - given-names: Guilhem
+        family-names: Poy
+      - given-names: Slobodan
+        family-names: Žumer
+    title: "Physics-based multistep beam propagation in inhomogeneous birefringent media"
+    journal: Optics Express
+    volume: 28
+    start: 24327
+    end: 24342
+    year: 2020
+    doi: 10.1364/OE.400984
+  - type: software
+    authors:
+      - given-names: Andrej
+        family-names: Petelin
+    title: "dtmm: diffractive transfer matrix method"
+    version: 0.6.1
+    year: 2020
+    doi: 10.5281/zenodo.4266242
+  - type: article
+    authors:
+      - given-names: Dwight W.
+        family-names: Berreman
+    title: "Optics in stratified and anisotropic media: 4×4-matrix formulation"
+    journal: Journal of the Optical Society of America
+    volume: 62
+    start: 502
+    end: 510
+    year: 1972
+    doi: 10.1364/JOSA.62.000502
+  - type: article
+    authors:
+      - given-names: R. Clark
+        family-names: Jones
+    title: "A new calculus for the treatment of optical systems. I. Description and discussion of the calculus"
+    journal: Journal of the Optical Society of America
+    volume: 31
+    start: 488
+    end: 493
+    year: 1941
+    doi: 10.1364/JOSA.31.000488

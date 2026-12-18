@@ -1,0 +1,32 @@
+# loxiax
+
+> Differentiable, GPU-accelerated polarisation optics in JAX: Jones calculus, Berreman 4x4,
+> diffractive transfer matrices (DTMM), beam propagation (BPM) and ray tracing through
+> retarders, polarisers and liquid-crystal layers. Lengths in micrometres, angles in radians.
+
+Key rules: layers take a scalar wavelength and the Propagator maps over wavelengths; array
+parameters are batch axes (numpy broadcasting from the right); Retarder angles are fast
+axes, Waveplate/LC angles are optic (slow) axes; `Propagator()` with `E_in` returns only
+`E_out` (use `solver="scan"` for `J`); objects are JAX pytrees, so `jax.grad` returns a
+Structure of gradients. On GPUs use float32, `Propagator(device="auto")` for mixed small
+and large problems, and `lx.enable_cache()` to keep compiled programs between runs.
+`lx.Microscope(lx.DTMM(dx=...), polarizer, analyzer, condenser_na, objective_na, focus)`
+makes polarised micrographs (`.intensity`, `.rgb()`, `.camera_rgb()`, `.to_colour()` for
+colour-science; `lx.color.from_colour()` imports its observers, lamps and cameras).
+
+## Docs
+
+- [README](README.md): overview, quick start, solvers, batch axes
+- [Recipes](docs/recipes.md): tested copy-paste tasks (spectra, Mueller, optimisation,
+  freezing parameters, micrographs, Bragg reflection)
+- [Conventions](CONVENTIONS.md): phase, handedness, Stokes, element matrices
+- [AGENTS.md](AGENTS.md): pitfalls, pytree rules, how to add layers and solvers
+- [Changelog](CHANGELOG.md)
+- [References](docs/references.md): papers to cite per method; acknowledgement of nemaktis
+
+## API
+
+- [Layers](src/loxiax/layers/): Retarder, Waveplate, Polarizer, LCLayer, TwistedNematic, CLC, ...
+- [Solvers](src/loxiax/solvers/): JonesScan, JonesTree, JonesAssociative, Berreman, DTMM, BPM, RayTracer
+- [Propagator](src/loxiax/propagator.py) and [Result](src/loxiax/result.py)
+- [Functional core](src/loxiax/core/): matrices, fields, analysis, dispersion, lc, color
